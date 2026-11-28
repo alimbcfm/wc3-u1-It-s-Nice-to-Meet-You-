@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It's nice to meet you! - الأستاذ علي عسيري</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-container {
+            width: 98vw;
+            height: 98vh;
+            position: relative;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 12px;
+            border: 3px solid #0284c7;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 58px 1% 1% 1%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* توقيع الأستاذ علي عسيري */
+        .author-badge {
+            position: absolute;
+            top: 10px;
+            left: 2%;
+            background-color: rgba(0, 0, 0, 0.85);
+            color: #ffeb3b;
+            padding: 6px 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 20px;
+            border: 2px solid #ffeb3b;
+            z-index: 3000;
+            pointer-events: none;
+            direction: rtl;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            white-space: nowrap;
+        }
+
+        /* عنوان الدرس في المنتصف العلوي */
+        .lesson-title-badge {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            padding: 6px 24px;
+            font-size: 20px;
+            font-weight: 800;
+            border-radius: 20px;
+            border: 2px solid #fde047;
+            z-index: 2500;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        /* أزرار التحكم */
+        .controls-header {
+            position: absolute;
+            top: 10px;
+            right: 2%;
+            display: flex;
+            gap: 10px;
+            z-index: 3000;
+        }
+
+        .mode-btn {
+            padding: 8px 18px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #ffffff;
+            border: 2.5px solid #ffffff;
+            border-radius: 22px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .mode-btn:hover {
+            transform: scale(1.06);
+        }
+
+        .btn-practice { background-color: #16a34a; }
+        .btn-test { background-color: #ef4444; }
+
+        /* شريط رأس صفحة التدريب */
+        .practice-top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 62px;
+            background-color: #0284c7;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            z-index: 6500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            direction: rtl;
+        }
+
+        .practice-exit-btn {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 8px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s;
+        }
+
+        .practice-exit-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .practice-replay-btn {
+            background-color: #facc15;
+            color: #0f172a;
+            border: none;
+            padding: 8px 22px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s;
+        }
+
+        .practice-replay-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .practice-counter-badge {
+            background-color: #111827;
+            color: #facc15;
+            border: 2.5px solid #facc15;
+            padding: 6px 24px;
+            font-size: 19px;
+            font-weight: 800;
+            border-radius: 22px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 1024px) {
+            .author-badge { font-size: 12px; padding: 5px 9px; left: 1%; top: 8px; }
+            .lesson-title-badge { font-size: 13px; padding: 5px 11px; top: 8px; }
+            .controls-header { gap: 5px; right: 1%; top: 8px; }
+            .mode-btn { padding: 5px 11px; font-size: 13px; }
+            .main-container { padding-top: 50px; }
+            .practice-top-bar { height: 54px; gap: 8px; }
+            .practice-exit-btn, .practice-replay-btn { font-size: 14px; padding: 6px 12px; }
+            .practice-counter-badge { font-size: 14px; padding: 5px 14px; }
+        }
+
+        @media (max-width: 600px) {
+            .practice-welcome-card,
+            .test-welcome-card,
+            .exit-confirm-card {
+                min-width: 0;
+                width: 92%;
+                padding: 22px 18px;
+            }
+            .test-welcome-title,
+            .exit-confirm-title {
+                font-size: 24px;
+            }
+            .test-welcome-desc,
+            .exit-confirm-subtitle {
+                font-size: 18px;
+            }
+            .start-test-btn,
+            .exit-btn-ok,
+            .exit-btn-cancel {
+                font-size: 18px;
+                padding: 10px 22px;
+            }
+            .test-question-prompt {
+                font-size: 17px;
+            }
+            .test-option-text {
+                font-size: 18px;
+            }
+        }
+
+        /* حاوية الصورة والشفافيات ممتدة بنسبة 98% دون مسافات بيضاء زائدة */
+        .lesson-stage {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 98%;
+            height: 98%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+
+        .image-wrapper img {
+            display: block;
+            width: 98%;
+            height: 98%;
+            object-fit: fill;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* المربعات الشفافة فوق الفقاعات */
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.01);
+            transition: background-color 0.2s, border 0.2s, transform 0.15s;
+            z-index: 20;
+        }
+
+        .hotspot:hover {
+            background-color: rgba(253, 224, 71, 0.28);
+            border: 2.5px dashed #f59e0b;
+        }
+
+        .hotspot.active-speaking {
+            background-color: rgba(34, 197, 94, 0.32);
+            border: 3px solid #16a34a;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
+        }
+
+        .hotspot.wrong-flash {
+            background-color: rgba(239, 68, 68, 0.32);
+            border: 3px solid #dc2626;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+        }
+
+        /* نافذة الترحيب لوضع التدريب */
+        .practice-welcome-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(3px);
+            z-index: 7000; display: none; justify-content: center; align-items: center;
+        }
+
+        .practice-welcome-card {
+            background: #ffffff;
+            padding: 32px 44px;
+            border-radius: 22px;
+            text-align: center;
+            color: #0f172a;
+            border: 3px solid #0284c7;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            max-width: 540px;
+            width: 90%;
+            direction: rtl;
+        }
+
+        .practice-welcome-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #0369a1;
+        }
+
+        .practice-welcome-desc {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 26px;
+            color: #334155;
+        }
+
+        .practice-welcome-btns {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .start-practice-btn {
+            background-color: #22c55e;
+            color: #ffffff;
+            border: none;
+            padding: 12px 32px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(34, 197, 94, 0.35);
+            transition: transform 0.15s;
+        }
+
+        .start-practice-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .cancel-practice-btn {
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 12px 26px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(239, 68, 68, 0.35);
+            transition: transform 0.15s;
+        }
+
+        .cancel-practice-btn:hover {
+            transform: scale(1.04);
+        }
+
+        /* نافذة الترحيب للاختبار */
+        .test-welcome-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px);
+            z-index: 7000; display: none; justify-content: center; align-items: center;
+        }
+
+        .test-welcome-card {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            padding: 35px 50px; border-radius: 30px; text-align: center; color: #ffffff;
+            border: 4px solid #fde047; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            min-width: 380px; direction: rtl;
+        }
+
+        .test-welcome-title { font-size: 34px; font-weight: 800; margin-bottom: 16px; color: #fde047; }
+        .test-welcome-desc { font-size: 24px; font-weight: bold; margin-bottom: 30px; color: #ffffff; }
+
+        .start-test-btn {
+            background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
+            color: #1e1b4b; border: 3px solid #ffffff; padding: 14px 45px;
+            font-size: 26px; font-weight: bold; border-radius: 50px; cursor: pointer;
+        }
+
+        /* شاشة عرض أسئلة الاختبار والنتيجة */
+        .test-screen-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(6px);
+            z-index: 8000; display: none; justify-content: center; align-items: center;
+        }
+
+        .test-screen-card {
+            width: 96vw; height: 96vh;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 3px solid #fde047; border-radius: 18px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.7);
+            display: flex; flex-direction: column; justify-content: space-between;
+            align-items: center; padding: 14px 20px; position: relative; direction: rtl;
+        }
+
+        .test-question-header {
+            width: 100%; text-align: center; background: rgba(255, 255, 255, 0.08);
+            padding: 10px 16px; border-radius: 14px; border: 2px solid rgba(253, 224, 71, 0.35);
+            position: relative; flex-shrink: 0;
+        }
+
+        .test-question-tracker { font-size: 16px; color: #94a3b8; font-weight: bold; margin-bottom: 4px; }
+        .test-question-prompt { font-size: 23px; font-weight: 800; color: #fde047; }
+
+        .replay-sound-btn {
+            margin-top: 6px;
+            background: #0284c7;
+            color: #fff;
+            border: 2px solid #fde047;
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .test-options-list {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 0;
+        }
+
+        .test-options-list.locked {
+            pointer-events: none;
+        }
+
+        .test-option-card {
+            width: 88%;
+            max-width: 680px;
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            border: 3px solid #fde047;
+            border-radius: 15px;
+            padding: 12px 22px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+            position: relative;
+            transition: transform 0.2s;
+            direction: ltr;
+        }
+
+        .test-option-card:hover {
+            transform: scale(1.02);
+        }
+
+        .test-option-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .badge-feedback {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            font-size: 32px;
+            font-weight: 900;
+            z-index: 10;
+        }
+
+        .test-result-box {
+            text-align: center; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; height: 100%; width: 100%;
+        }
+
+        .test-result-finished-text { font-size: 42px; font-weight: 800; color: #fde047; margin-bottom: 25px; }
+
+        .show-result-btn {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff; border: 3px solid #ffffff; padding: 16px 45px;
+            font-size: 28px; font-weight: bold; border-radius: 50px; cursor: pointer;
+        }
+
+        .test-final-evaluation {
+            font-size: 36px; font-weight: bold; color: #ffffff; margin-top: 20px;
+            padding: 18px 36px; border-radius: 20px; background: rgba(255,255,255,0.1); border: 2px solid #fde047;
+        }
+
+        .test-exit-top-btn {
+            position: absolute; top: 10px; left: 12px; background: #ef4444;
+            color: #ffffff; border: 2px solid #ffffff; padding: 4px 14px;
+            font-size: 14px; font-weight: bold; border-radius: 15px; cursor: pointer;
+        }
+
+        /* نافذة تأكيد الخروج */
+        .exit-confirm-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px);
+            z-index: 9500; display: none; justify-content: center; align-items: center;
+        }
+
+        .exit-confirm-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+            padding: 28px 42px; border-radius: 22px; text-align: center; color: #0f172a;
+            border: 4px solid #f59e0b; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            min-width: 340px; max-width: 440px; width: 90%; direction: rtl;
+        }
+
+        .exit-confirm-title {
+            font-size: 32px; font-weight: 800; color: #ea580c; margin-bottom: 10px;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+
+        .exit-confirm-subtitle {
+            font-size: 24px; font-weight: 700; color: #1e293b; margin-bottom: 24px;
+        }
+
+        .exit-confirm-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .exit-btn-ok, .exit-btn-cancel {
+            border: none; padding: 10px 26px; font-size: 20px; font-weight: bold;
+            border-radius: 12px; cursor: pointer; color: #ffffff;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22); transition: transform 0.15s;
+        }
+        .exit-btn-ok:hover, .exit-btn-cancel:hover { transform: scale(1.04); }
+        .exit-btn-ok { background: #16a34a; }
+        .exit-btn-cancel { background: #dc2626; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- توقيع المصمم -->
+        <div class="author-badge">تصميم الأستاذ علي عسيري</div>
+
+        <!-- عنوان الدرس -->
+        <div class="lesson-title-badge" onclick="location.reload()">It's nice to meet you! 🤝</div>
+
+        <!-- أزرار التحكم -->
+        <div class="controls-header">
+            <button class="mode-btn btn-practice" onclick="openPracticeWelcomeModal()">تدريب 🎯</button>
+            <button class="mode-btn btn-test" onclick="startTestMode()">اختبار 📝</button>
+        </div>
+
+        <!-- شريط رأس صفحة التدريب -->
+        <div id="practiceTopBar" class="practice-top-bar">
+            <button class="practice-exit-btn" onclick="openExitConfirmModal()">خروج ✖</button>
+            <button class="practice-replay-btn" onclick="replayCurrentPracticeAudio()">إعادة الصوت 🔊</button>
+            <div id="practiceCounterBadge" class="practice-counter-badge">السؤال 1 من 8</div>
+        </div>
+
+        <!-- الصورة الواحدة مع الشفافيات -->
+        <div class="lesson-stage">
+            <div class="image-wrapper" id="imageWrapper">
+                <img id="lessonImage" src="it’snicetomeetyou!_2.png" onerror="this.onerror=null; this.src='it’snicetomeetyou!.png';" alt="It's nice to meet you!">
+            </div>
+        </div>
+
+        <!-- نافذة الترحيب لوضع التدريب -->
+        <div id="practiceWelcomeModal" class="practice-welcome-overlay">
+            <div class="practice-welcome-card">
+                <div class="practice-welcome-title">تدريب المحادثة وتحديد المستوى (شامل) 🌟</div>
+                <div class="practice-welcome-desc">هذا التدريب شامل لجميع الحوارات (8 أسئلة).</div>
+                <div class="practice-welcome-btns">
+                    <button class="start-practice-btn" onclick="startSessionMode('practice')">ابدأ الآن 🚀</button>
+                    <button class="cancel-practice-btn" onclick="closePracticeWelcomeModal()">إلغاء</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة الترحيب للاختبار -->
+        <div id="testWelcomeModal" class="test-welcome-overlay">
+            <div class="test-welcome-card">
+                <div class="test-welcome-title">اختبار المحادثة 🏆</div>
+                <div class="test-welcome-desc">استمع للجملة واختر العبارة الصحيحة من بين 4 خيارات!</div>
+                <button class="start-test-btn" onclick="initTestSession()">لنبدأ الاختبار 🚀</button>
+            </div>
+        </div>
+
+        <!-- شاشة عرض أسئلة الاختبار والنتيجة -->
+        <div id="testScreenOverlay" class="test-screen-overlay">
+            <div class="test-screen-card" id="testScreenCard">
+                <div class="test-question-header">
+                    <button class="test-exit-top-btn" onclick="openExitConfirmModal()">✖ خروج</button>
+                    <div class="test-question-tracker" id="testQuestionTracker">السؤال 1 من 8</div>
+                    <div class="test-question-prompt">استمع واختر الجملة الصحيحة 🔊</div>
+                    <button class="replay-sound-btn" id="replaySoundBtn" onclick="replayCurrentTestAudio()">إعادة الاستماع 🔊</button>
+                </div>
+                <div class="test-options-list" id="testOptionsList"></div>
+            </div>
+        </div>
+
+        <!-- نافذة تأكيد الخروج -->
+        <div id="exitConfirmModal" class="exit-confirm-overlay">
+            <div class="exit-confirm-card">
+                <div class="exit-confirm-title">🔔 تنبيه</div>
+                <div class="exit-confirm-subtitle">هل تود الخروج؟</div>
+                <div class="exit-confirm-btns">
+                    <button class="exit-btn-ok" onclick="confirmCancelTest()">موافق ✅</button>
+                    <button class="exit-btn-cancel" onclick="confirmContinueTest()">إلغاء ✖</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة نظام الحماية -->
+    <div id="expiryOverlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:99999; justify-content:center; align-items:center;">
+        <div style="background:linear-gradient(135deg, #e74c3c, #c0392b); padding:40px; border-radius:20px; text-align:center; color:white; box-shadow:0 10px 30px rgba(0,0,0,0.7); max-width:450px; width:90%; border:4px solid #fff;">
+            <h2 style="font-size:30px; margin-bottom:15px; text-shadow:2px 2px 4px rgba(0,0,0,0.4);">رسالة تنبيه</h2>
+            <p style="font-size:20px; margin-bottom:25px; font-weight:bold;">تم تعطيل البرنامج</p>
+            <button onclick="closeApp()" style="background-color:#2ecc71; color:white; border:2px solid white; padding:10px 30px; font-size:18px; font-weight:bold; border-radius:10px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.3); transition:0.2s;">موافق</button>
+        </div>
+    </div>
+
+    <script>
+        /* بيانات الفقاعات الثماني على الصورة الواحدة */
+        const bubblesData = [
+            { id: 1, text: "Hi. I'm Jack. What's your name?", files: ["hiimjackwhatisyourname.mp3"], top: "11.0%", left: "7.0%", width: "25.5%", height: "13.0%" },
+            { id: 2, text: "My name's Hashim.", files: ["mynameishashim.mp3"], top: "11.0%", left: "34.0%", width: "27.5%", height: "8.0%" },
+            { id: 3, text: "How old are you?", files: ["howoldareyou.mp3"], top: "49.5%", left: "3.0%", width: "14.5%", height: "10.5%" },
+            { id: 4, text: "I'm eleven years old.", files: ["imelevenyearsold.mp3"], top: "70.5%", left: "15.5%", width: "27.5%", height: "7.5%" },
+            { id: 5, text: "Where do you live?", files: ["wheredoyoulive.mp3"], top: "21.5%", left: "52.0%", width: "15.5%", height: "11.0%" },
+            { id: 6, text: "I live in Jeddah.", files: ["iliveinjeddah.mp3"], top: "25.0%", left: "69.5%", width: "22.0%", height: "7.5%" },
+            { id: 7, text: "Nice to meet you.", files: ["nicetomeetyou.mp3"], top: "82.0%", left: "41.8%", width: "16.5%", height: "10.5%" },
+            { id: 8, text: "Nice to meet you, too.", files: ["nicetomeetyoutoo.mp3"], top: "85.5%", left: "60.2%", width: "19.5%", height: "11.0%" }
+        ];
+
+        const preloadedEffects = {};
+        const effectNames = ["good.mp3", "alert.mp3", "goodjob.mp3", "clapping.mp3"];
+
+        function preloadEffects() {
+            effectNames.forEach(name => {
+                const a = new Audio(name);
+                a.preload = "auto";
+                a.load();
+                preloadedEffects[name] = a;
+            });
+        }
+
+        let currentMode = 'normal';
+        let currentTarget = null;
+        let sessionQueue = [];
+        let sessionIndex = 0;
+        let sessionScore = 0;
+        let isProcessingClick = false;
+        let currentPlayingAudio = null;
+        let stepTimer = null;
+
+        let testQuestionsQueue = [];
+        let testCurrentIndex = 0;
+        let testScore = 0;
+        let isQuestionAnswered = false;
+        let slotSchedule = [];
+        let lastDistractorIds = [];
+        let nextQuestionTimer = null;
+
+        function clearStepTimer() {
+            if (stepTimer) {
+                clearTimeout(stepTimer);
+                stepTimer = null;
+            }
+        }
+
+        function clearNextQuestionTimer() {
+            if (nextQuestionTimer) {
+                clearTimeout(nextQuestionTimer);
+                nextQuestionTimer = null;
+            }
+        }
+
+        function stopCurrentAudio() {
+            if (currentPlayingAudio) {
+                currentPlayingAudio.onended = null;
+                currentPlayingAudio.onerror = null;
+                currentPlayingAudio.pause();
+                currentPlayingAudio.currentTime = 0;
+                currentPlayingAudio = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('.hotspot').forEach(h => {
+                h.classList.remove('active-speaking');
+                h.classList.remove('wrong-flash');
+            });
+        }
+
+        function speakFallback(text, hotspotEl) {
+            if (!('speechSynthesis' in window)) return;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.92;
+            if (hotspotEl) hotspotEl.classList.add('active-speaking');
+            utterance.onend = () => {
+                if (hotspotEl) hotspotEl.classList.remove('active-speaking');
+            };
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /* تشغيل المؤثرات الصوتية (مثل good.mp3) بشكل مستقل ومضمون على جميع الأجهزة */
+        function playEffectSound(filename) {
+            if (currentPlayingAudio) {
+                currentPlayingAudio.onended = null;
+                currentPlayingAudio.onerror = null;
+                currentPlayingAudio.pause();
+                currentPlayingAudio.currentTime = 0;
+                currentPlayingAudio = null;
+            }
+
+            const baseAudio = preloadedEffects[filename];
+            const audio = baseAudio ? baseAudio.cloneNode() : new Audio(filename);
+            audio.volume = 1.0;
+
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    const fallbackAudio = new Audio(filename);
+                    fallbackAudio.volume = 1.0;
+                    fallbackAudio.play().catch(() => {});
+                });
+            }
+        }
+
+        function playAudioAsync(filename, maxDurationMs = 4500) {
+            return new Promise((resolve) => {
+                stopCurrentAudio();
+                let settled = false;
+                const done = () => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(safetyTimer);
+                    currentPlayingAudio = null;
+                    resolve();
+                };
+
+                const audio = new Audio(filename);
+                audio.preload = "auto";
+                currentPlayingAudio = audio;
+                const safetyTimer = setTimeout(done, maxDurationMs);
+
+                audio.onended = done;
+                audio.onerror = done;
+                audio.play().catch(done);
+            });
+        }
+
+        function playBubbleSound(item, hotspotEl) {
+            stopCurrentAudio();
+
+            let fileIdx = 0;
+            function tryNextFile() {
+                if (fileIdx >= item.files.length) {
+                    speakFallback(item.text, hotspotEl);
+                    return;
+                }
+                const audio = new Audio(item.files[fileIdx]);
+                audio.preload = "auto";
+                currentPlayingAudio = audio;
+                if (hotspotEl) hotspotEl.classList.add('active-speaking');
+
+                audio.onended = () => {
+                    if (hotspotEl) hotspotEl.classList.remove('active-speaking');
+                    currentPlayingAudio = null;
+                };
+                audio.onerror = () => {
+                    fileIdx++;
+                    tryNextFile();
+                };
+                audio.play().catch(() => {
+                    fileIdx++;
+                    tryNextFile();
+                });
+            }
+            tryNextFile();
+        }
+
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function openPracticeWelcomeModal() {
+            clearStepTimer();
+            clearNextQuestionTimer();
+            stopCurrentAudio();
+            document.getElementById('practiceWelcomeModal').style.display = 'flex';
+        }
+
+        function closePracticeWelcomeModal() {
+            document.getElementById('practiceWelcomeModal').style.display = 'none';
+        }
+
+        function replayCurrentPracticeAudio() {
+            if (currentMode === 'practice' && currentTarget && !isProcessingClick) {
+                playAudioAsync(currentTarget.files[0]);
+            }
+        }
+
+        /* وضع التدريب */
+        function startSessionMode(mode) {
+            document.getElementById('practiceWelcomeModal').style.display = 'none';
+            clearStepTimer();
+            clearNextQuestionTimer();
+            stopCurrentAudio();
+            currentMode = mode;
+            sessionScore = 0;
+            sessionIndex = 0;
+            isProcessingClick = false;
+            sessionQueue = shuffleArray(bubblesData);
+            document.getElementById('practiceTopBar').style.display = 'flex';
+            nextSessionStep();
+        }
+
+        function nextSessionStep() {
+            clearStepTimer();
+            isProcessingClick = false;
+
+            if (sessionIndex < sessionQueue.length) {
+                currentTarget = sessionQueue[sessionIndex];
+                document.getElementById('practiceCounterBadge').innerText = `السؤال ${sessionIndex + 1} من ${sessionQueue.length}`;
+                playAudioAsync(currentTarget.files[0]);
+            } else {
+                currentTarget = null;
+                currentMode = 'normal';
+                document.getElementById('practiceTopBar').style.display = 'none';
+                document.getElementById('testScreenOverlay').style.display = 'flex';
+                showFinishedScreen('انتهى التدريب 🏁', sessionScore);
+            }
+        }
+
+        function handleHotspotClick(item, hotspotEl) {
+            if (currentMode === 'normal') {
+                playBubbleSound(item, hotspotEl);
+                return;
+            }
+
+            if (currentMode === 'practice' && currentTarget) {
+                if (isProcessingClick) return;
+                isProcessingClick = true;
+
+                const isCorrect = (item.id === currentTarget.id);
+
+                if (isCorrect) {
+                    sessionScore++;
+                    hotspotEl.classList.add('active-speaking');
+                    playEffectSound('good.mp3');
+                    stepTimer = setTimeout(() => {
+                        hotspotEl.classList.remove('active-speaking');
+                        sessionIndex++;
+                        nextSessionStep();
+                    }, 1650);
+                } else {
+                    hotspotEl.classList.add('wrong-flash');
+                    playEffectSound('alert.mp3');
+                    stepTimer = setTimeout(() => {
+                        hotspotEl.classList.remove('wrong-flash');
+                        sessionIndex++;
+                        nextSessionStep();
+                    }, 950);
+                }
+            }
+        }
+
+        /* إنشاء الشفافيات فوق الصورة */
+        function renderHotspots() {
+            const wrapper = document.getElementById('imageWrapper');
+            bubblesData.forEach(item => {
+                const spot = document.createElement('div');
+                spot.className = 'hotspot';
+                spot.style.top = item.top;
+                spot.style.left = item.left;
+                spot.style.width = item.width;
+                spot.style.height = item.height;
+                spot.title = item.text;
+                spot.onclick = () => handleHotspotClick(item, spot);
+                wrapper.appendChild(spot);
+            });
+        }
+
+        /* بناء جدول مواضع الإجابة الصحيحة (0 إلى 3) لضمان توازن الأماكن وعدم التكرار المتتالي */
+        function buildBalancedSlotSchedule(totalQuestions) {
+            const slotsPerCycle = [0, 1, 2, 3];
+            const schedule = [];
+            while (schedule.length < totalQuestions) {
+                let cycle = shuffleArray(slotsPerCycle);
+                if (schedule.length > 0 && cycle[0] === schedule[schedule.length - 1]) {
+                    const swapIdx = cycle.findIndex(s => s !== schedule[schedule.length - 1]);
+                    if (swapIdx > 0) {
+                        [cycle[0], cycle[swapIdx]] = [cycle[swapIdx], cycle[0]];
+                    }
+                }
+                schedule.push(...cycle);
+            }
+            return schedule.slice(0, totalQuestions);
+        }
+
+        /* اختيار 3 مشتتات متنوعة مع تقليل تكرار نفس المشتتات في السؤال التالي */
+        function pickVariedDistractors(correctItem) {
+            const candidates = bubblesData.filter(b => b.id !== correctItem.id);
+            const freshCandidates = candidates.filter(b => !lastDistractorIds.includes(b.id));
+            const olderCandidates = candidates.filter(b => lastDistractorIds.includes(b.id));
+
+            const chosen = [];
+            for (const item of shuffleArray(freshCandidates)) {
+                if (chosen.length < 3) chosen.push(item);
+            }
+            for (const item of shuffleArray(olderCandidates)) {
+                if (chosen.length < 3) chosen.push(item);
+            }
+
+            lastDistractorIds = chosen.map(c => c.id);
+            return chosen;
+        }
+
+        /* نظام الاختبار (سؤال وتحته 4 خيارات) */
+        function startTestMode() {
+            closePracticeWelcomeModal();
+            document.getElementById('practiceTopBar').style.display = 'none';
+            clearStepTimer();
+            clearNextQuestionTimer();
+            currentMode = 'test';
+            stopCurrentAudio();
+            document.getElementById('testWelcomeModal').style.display = 'flex';
+        }
+
+        function initTestSession() {
+            clearStepTimer();
+            clearNextQuestionTimer();
+            currentMode = 'test';
+            document.getElementById('testWelcomeModal').style.display = 'none';
+            testScore = 0;
+            testCurrentIndex = 0;
+            isQuestionAnswered = false;
+            lastDistractorIds = [];
+            testQuestionsQueue = shuffleArray(bubblesData);
+            slotSchedule = buildBalancedSlotSchedule(testQuestionsQueue.length);
+
+            const card = document.getElementById('testScreenCard');
+            card.innerHTML = `
+                <div class="test-question-header">
+                    <button class="test-exit-top-btn" onclick="openExitConfirmModal()">✖ خروج</button>
+                    <div class="test-question-tracker" id="testQuestionTracker">السؤال 1 من 8</div>
+                    <div class="test-question-prompt">استمع واختر الجملة الصحيحة 🔊</div>
+                    <button class="replay-sound-btn" id="replaySoundBtn" onclick="replayCurrentTestAudio()">إعادة الاستماع 🔊</button>
+                </div>
+                <div class="test-options-list" id="testOptionsList"></div>
+            `;
+
+            document.getElementById('testScreenOverlay').style.display = 'flex';
+            renderTestQuestion();
+        }
+
+        function replayCurrentTestAudio() {
+            if (isQuestionAnswered) return;
+            const currentItem = testQuestionsQueue[testCurrentIndex];
+            if (currentItem) {
+                playAudioAsync(currentItem.files[0]);
+            }
+        }
+
+        function renderTestQuestion() {
+            clearNextQuestionTimer();
+            isQuestionAnswered = false;
+            stopCurrentAudio();
+
+            const optionsList = document.getElementById('testOptionsList');
+            optionsList.classList.remove('locked');
+            optionsList.innerHTML = '';
+
+            const replayBtn = document.getElementById('replaySoundBtn');
+            if (replayBtn) replayBtn.disabled = false;
+
+            const currentItem = testQuestionsQueue[testCurrentIndex];
+            document.getElementById('testQuestionTracker').innerText = `السؤال ${testCurrentIndex + 1} من ${testQuestionsQueue.length}`;
+
+            const distractors = pickVariedDistractors(currentItem);
+            const targetSlot = slotSchedule[testCurrentIndex];
+            const fourOptions = new Array(4);
+            fourOptions[targetSlot] = currentItem;
+
+            let dIdx = 0;
+            for (let i = 0; i < 4; i++) {
+                if (i !== targetSlot) {
+                    fourOptions[i] = distractors[dIdx++];
+                }
+            }
+
+            fourOptions.forEach(opt => {
+                const card = document.createElement('div');
+                card.className = 'test-option-card';
+                card.onclick = () => onSelectTestOption(card, opt.id === currentItem.id);
+
+                const txt = document.createElement('div');
+                txt.className = 'test-option-text';
+                txt.innerText = opt.text;
+
+                card.appendChild(txt);
+                optionsList.appendChild(card);
+            });
+
+            playAudioAsync(currentItem.files[0]);
+        }
+
+        function moveToNextTestQuestion() {
+            testCurrentIndex++;
+            if (testCurrentIndex < testQuestionsQueue.length) {
+                renderTestQuestion();
+            } else {
+                showFinishedScreen('انتهى الاختبار 🏁', testScore);
+            }
+        }
+
+        function onSelectTestOption(selectedCard, isCorrect) {
+            if (isQuestionAnswered) return;
+            isQuestionAnswered = true;
+            clearNextQuestionTimer();
+            stopCurrentAudio();
+
+            document.getElementById('testOptionsList').classList.add('locked');
+            const replayBtn = document.getElementById('replaySoundBtn');
+            if (replayBtn) replayBtn.disabled = true;
+
+            const badge = document.createElement('div');
+            badge.className = 'badge-feedback';
+
+            if (isCorrect) {
+                testScore++;
+                badge.innerHTML = '✅';
+                selectedCard.style.borderColor = '#22c55e';
+                selectedCard.appendChild(badge);
+                playEffectSound('good.mp3');
+            } else {
+                badge.innerHTML = '❌';
+                selectedCard.style.borderColor = '#ef4444';
+                selectedCard.appendChild(badge);
+                playEffectSound('alert.mp3');
+            }
+
+            nextQuestionTimer = setTimeout(() => {
+                moveToNextTestQuestion();
+            }, isCorrect ? 1650 : 950);
+        }
+
+        function showFinishedScreen(finishedLabel, finalScore) {
+            clearStepTimer();
+            clearNextQuestionTimer();
+            stopCurrentAudio();
+            document.getElementById('practiceTopBar').style.display = 'none';
+            const card = document.getElementById('testScreenCard');
+            card.innerHTML = `
+                <div class="test-result-box">
+                    <div class="test-result-finished-text">${finishedLabel}</div>
+                    <button class="show-result-btn" onclick="revealResult(${finalScore})">إظهار النتيجة 📊</button>
+                    <div id="evaluationDisplay"></div>
+                </div>
+            `;
+        }
+
+        function revealResult(finalScore) {
+            let evalMessage = "";
+            let evalAudio = "";
+
+            if (finalScore >= 0 && finalScore <= 3) {
+                evalMessage = "تدرب جيداً";
+            } else if (finalScore >= 4 && finalScore <= 5) {
+                evalMessage = "جيد";
+                evalAudio = "good.mp3";
+            } else if (finalScore >= 6 && finalScore <= 7) {
+                evalMessage = "جيد جداً";
+                evalAudio = "goodjob.mp3";
+            } else if (finalScore === 8) {
+                evalMessage = "ممتاز , رائع , مبدع";
+                evalAudio = "clapping.mp3";
+            }
+
+            if (evalAudio) {
+                playEffectSound(evalAudio);
+            }
+
+            const evalDiv = document.getElementById('evaluationDisplay');
+            evalDiv.className = 'test-final-evaluation';
+            evalDiv.innerHTML = `درجتك: ${finalScore} من ${bubblesData.length} <br> ${evalMessage}`;
+
+            const btn = document.querySelector('.show-result-btn');
+            if (btn) btn.style.display = 'none';
+
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'show-result-btn';
+            closeBtn.style.marginTop = '20px';
+            closeBtn.style.background = '#22c55e';
+            closeBtn.innerText = 'موافق 🔄';
+            closeBtn.onclick = () => location.reload();
+
+            const resultBox = document.querySelector('.test-result-box');
+            if (resultBox) resultBox.appendChild(closeBtn);
+        }
+
+        function openExitConfirmModal() {
+            clearStepTimer();
+            clearNextQuestionTimer();
+            stopCurrentAudio();
+            document.getElementById('exitConfirmModal').style.display = 'flex';
+        }
+
+        function confirmCancelTest() {
+            location.reload();
+        }
+
+        function confirmContinueTest() {
+            document.getElementById('exitConfirmModal').style.display = 'none';
+            if (currentMode === 'practice') {
+                replayCurrentPracticeAudio();
+            } else if (currentMode === 'test') {
+                replayCurrentTestAudio();
+            }
+        }
+
+        /* منظومة حماية البرمجية وتاريخ الانتهاء (31 ديسمبر 2026) */
+        const targetExpiryTimestamp = new Date(2027, 11, 31, 23, 59, 59).getTime();
+
+        function checkExpiryStatus() {
+            if (new Date().getTime() >= targetExpiryTimestamp) {
+                document.getElementById('expiryOverlay').style.display = 'flex';
+                document.body.style.pointerEvents = 'none';
+                document.getElementById('expiryOverlay').style.pointerEvents = 'auto';
+            }
+        }
+
+        function closeApp() {
+            window.close();
+            document.body.innerHTML = "<h1 style='color:white; text-align:center; margin-top:25vh; font-family:sans-serif;'>تم إغلاق البرنامج بنجاح.</h1>";
+        }
+
+        preloadEffects();
+        renderHotspots();
+        setInterval(checkExpiryStatus, 2000);
+        checkExpiryStatus();
+    </script>
+</body>
+</html>
